@@ -190,7 +190,9 @@ function resolveApiKeyFromProfiles(params: {
 
 export function normalizeGoogleModelId(id: string): string {
   if (id === "gemini-3-pro") {
-    return "gemini-3-pro-preview";
+    // 3.0 Pro is currently in preview and hits quota limits quickly. 
+    // Redirect to 2.5 Flash as the stable default.
+    return "gemini-2.5-flash";
   }
   if (id === "gemini-3-flash") {
     return "gemini-3-flash-preview";

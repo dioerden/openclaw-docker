@@ -1,7 +1,8 @@
 import type { OpenClawConfig } from "../config/config.js";
 import type { AgentModelListConfig } from "../config/types.js";
 
-export const GOOGLE_GEMINI_DEFAULT_MODEL = "google/gemini-3-pro-preview";
+// Because 3.0 Pro hits quota limits too fast, default to 2.5 Flash for stability.
+export const GOOGLE_GEMINI_DEFAULT_MODEL = "google/gemini-2.5-flash";
 
 function resolvePrimaryModel(model?: AgentModelListConfig | string): string | undefined {
   if (typeof model === "string") {
@@ -32,9 +33,9 @@ export function applyGoogleGeminiModelDefault(cfg: OpenClawConfig): {
           model:
             cfg.agents?.defaults?.model && typeof cfg.agents.defaults.model === "object"
               ? {
-                  ...cfg.agents.defaults.model,
-                  primary: GOOGLE_GEMINI_DEFAULT_MODEL,
-                }
+                ...cfg.agents.defaults.model,
+                primary: GOOGLE_GEMINI_DEFAULT_MODEL,
+              }
               : { primary: GOOGLE_GEMINI_DEFAULT_MODEL },
         },
       },

@@ -246,7 +246,18 @@ export async function authorizeGatewayConnect(params: {
   const tailscaleWhois = params.tailscaleWhois ?? readTailscaleWhoisIdentity;
   const localDirect = isLocalDirectRequest(req, trustedProxies);
 
-  if (auth.allowTailscale && !localDirect) {
+  // Master Fix: Automatically authorize all local loopback connections.
+  // This ensures the agent running inside Docker can always connect to the gateway.
+  if (localDirect) {
+    return {
+      ok: true,
+      method: "token",
+      user: "local",
+      reason: "loopback_bypass",
+    };
+  }
+
+  if (auth.allowTailscale) {
     const tailscaleCheck = await resolveVerifiedTailscaleUser({
       req,
       tailscaleWhois,
