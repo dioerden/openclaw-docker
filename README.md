@@ -1,6 +1,6 @@
-# OpenClaw Dockerized & Fixed
+# OpenClaw-Flash-Vault
 
-Lobster assistant (OpenClaw) that has been successfully Dockerized and patched to handle Google Gemini billing errors and internal authentication issues.
+A stabilized and Dockerized environment for **OpenClaw**, optimized for Google Gemini 2.5 Flash and internal gateway authentication.
 
 ## 🚀 Quick Start (Docker)
 
