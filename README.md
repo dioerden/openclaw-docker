@@ -4,7 +4,7 @@
 
 # OpenClaw-Flash-Vault
 
-**A stabilized, Dockerized AI assistant environment — pre-patched for Google Gemini Flash billing stability and local gateway authentication bypass.**
+**A stabilized, Dockerized AI assistant environment powered by Kilo Code — pre-patched for high performance and local gateway authentication bypass.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue?logo=docker)](https://www.docker.com/)
@@ -19,12 +19,12 @@
 
 OpenClaw-Flash-Vault is an **open-source, production-ready fork** of the OpenClaw AI agent platform, specifically hardened for:
 
-- **Stable billing** on Google Gemini 2.5 Flash (no quota errors)
-- **Zero-config Docker deployment** with persistent volumes
-- **Local gateway authentication bypass** for containerized environments
-- **Scientific computing workflows** — particularly seismic phase picking and geophysical data analysis
+- **AI-Native Development** powered by the **Kilo Code** infrastructure.
+- **Zero-config Docker deployment** with persistent configuration volumes.
+- **Local gateway authentication bypass** for seamless containerized workflows.
+- **Scientific computing research** — particularly seismic phase picking and geophysical data analysis.
 
-This project is actively used in the **SeisAgent-PisDL** research pipeline for real-time seismic monitoring in **Aceh Utara, Indonesia**, integrating **PhaseNet AI** for automated P/S phase detection on waveform data from the Toba Swarm and Northern Sumatra fault systems.
+This project is the core AI engine for the **SeisAgent-PisDL** research pipeline, used for real-time seismic monitoring in **Indonesia**, integrating advanced AI for automated P/S phase detection on Sumatra fault systems.
 
 ---
 
@@ -32,7 +32,7 @@ This project is actively used in the **SeisAgent-PisDL** research pipeline for r
 
 ### Prerequisites
 - Docker & Docker Compose installed
-- Google Gemini API Key ([get one here](https://aistudio.google.com/))
+- **Kilo Code API Key** (available via the [Kilo OSS Sponsorship Program](https://kilo.ai/oss))
 
 ### 1. Clone & Build
 
@@ -53,8 +53,9 @@ docker run -it --rm \
 When prompted:
 - **Mode**: Manual
 - **Gateway**: Local
-- **AI Provider**: Google Gemini (enter your API key)
-- **Channel**: WhatsApp (scan QR code)
+- **AI Provider**: **Kilo Code** (select this option)
+- **API Key**: Enter your Kilo Code API Key
+- **Channel**: WhatsApp (scan the QR code)
 
 ### 3. Run the Assistant
 
@@ -64,34 +65,27 @@ docker run -it --rm \
   openclaw sh -c "node openclaw.mjs gateway & sleep 5 && node openclaw.mjs tui"
 ```
 
-Or using Docker Compose:
+---
 
-```bash
-docker compose up
-```
+## Key Features & Patches
+
+### 🛠️ Optimized for Kilo Code
+This vault is specifically pre-configured to handle Kilo Code's frontier models, providing a stable and high-performance environment for complex coding tasks and scientific data processing.
+
+### 🔐 Gateway Auth Bypass
+Patched internal authentication (`src/gateway/auth.ts`) to automatically authorize loopback/local connections. This ensures zero-config communication between the Agent and the Gateway within Docker containers.
 
 ---
 
-## Key Patches & Fixes
+## Use Cases
 
-### Fix 1: Gemini Model Redirection (Anti-Billing Error)
+### 🔬 Scientific Research
+- **Seismic Monitoring** — Automated P/S phase detection using high-performance AI models.
+- **Data Pipelines** — Integration with ObsPy, GaMMA, and scientific databases.
 
-The upstream source often targets deprecated or quota-limited models (`gemini-1.5-flash`, `gemini-3-pro-preview`).
-
-**Patched files:**
-- `src/agents/defaults.ts`
-- `src/config/defaults.ts`
-- `src/agents/models-config.providers.ts`
-
-**Effect:** Enforces `google/gemini-2.5-flash` as the stable default, avoiding `API Quota Exhausted` errors while staying on the generous free tier.
-
-### Fix 2: Gateway Auth Bypass (Local/Docker environments)
-
-In containerized environments, internal agent-to-gateway communication fails due to token mismatches.
-
-**Patched file:** `src/gateway/auth.ts`
-
-**Effect:** Automatically authorizes all loopback/local connections. Zero-config auth for internal components.
+### 💻 Advanced Development
+- AI-powered code reviews and automated refactoring.
+- Secure, local-first AI assistant via WhatsApp.
 
 ---
 
@@ -101,83 +95,18 @@ In containerized environments, internal agent-to-gateway communication fails due
 OpenClaw-Flash-Vault/
 ├── apps/              # Application entry points
 ├── src/               # Core source code (TypeScript)
-│   ├── agents/        # AI agent configuration & defaults
-│   ├── gateway/       # Gateway auth & routing
-│   └── config/        # System configuration
-├── packages/          # Shared packages (monorepo)
-├── extensions/        # Plugin extensions
-├── skills/            # Agent skill definitions
+│   ├── gateway/       # Gateway auth & routing patches
+│   └── config/        # Environment configurations
 ├── docker-compose.yml # Multi-service orchestration
 ├── Dockerfile         # Main production image
-├── Dockerfile.sandbox # Sandboxed execution environment
 └── openclaw.mjs       # Main CLI entry point
 ```
 
 ---
 
-## Use Cases
-
-### Scientific Research (Primary)
-- **Seismic phase picking** — automated P/S phase detection using PhaseNet AI
-- **Real-time waveform monitoring** — continuous monitoring of `.mseed` files from seismic networks
-- **Data pipeline integration** — connects with ObsPy, GaMMA associator, and Laravel-based lab portals
-
-### General Development
-- AI-powered code review for open-source repositories
-- Local AI assistant via WhatsApp without cloud dependency
-- Template for Gemini Flash + Docker deployments in bandwidth-limited regions
-
----
-
-## Configuration
-
-All persistent data (WhatsApp sessions, API keys, logs) are stored in Docker volume `openclaw_data`.
-
-```bash
-# View saved configurations
-docker run --rm -v openclaw_data:/data alpine ls /data
-
-# Reset (start fresh)
-docker volume rm openclaw_data
-```
-
-Environment variables (copy from `.env.example`):
-
-```bash
-cp .env.example .env
-# Edit .env with your Gemini API key
-```
-
----
-
-## Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Run tests
-pnpm test
-
-# Build TypeScript
-pnpm build
-
-# Lint & format
-pnpm lint
-```
-
-This project uses **Vitest** for testing, **oxlint** for linting, and **pnpm** as the package manager.
-
----
-
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
-
-Issues and PRs are open — especially for:
-- New AI provider integrations
-- Seismic data pipeline improvements
-- Docker optimization for low-resource environments
+Contributions are welcome! If you are integrating new scientific tools or optimizing Docker for research environments, please submit a PR.
 
 ---
 
@@ -189,12 +118,12 @@ MIT License — see [LICENSE](./LICENSE) for details.
 
 ## Acknowledgments
 
-- Built on top of the [Kilo Code](https://kilo.ai) platform — proudly part of the **Kilo OSS Sponsorship Program**
-- Seismic research use case developed in collaboration with **Universitas Syiah Kuala (USK)**, Banda Aceh, Indonesia
-- PhaseNet integration inspired by [Zhu & Beroza (2018)](https://doi.org/10.1093/gji/ggy423)
+- Built on the [Kilo Code](https://kilo.ai) platform.
+- Proudly supported by the **Kilo OSS Sponsorship Program**.
+- Developed in collaboration with research initiatives in **Banda Aceh, Indonesia**.
 
 ---
 
 <div align="center">
-  Made with ❤️ for open science and accessible AI
+  Made with ❤️ for open science and high-performance AI
 </div>
